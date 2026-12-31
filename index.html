@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بدايتنا ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #4a0b18 0%, #631223 50%, #3a0712 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 120px; /* espace l audio player lteht */
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 100, 130, 0.5);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Glass Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 25px 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 1. Intro Typewriter */
+        .intro-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        #typewriter {
+            font-size: 1.25rem;
+            font-weight: 600;
+            min-height: 60px;
+            display: inline-block;
+            border-left: 2px solid #fff;
+            padding-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #fff; }
+        }
+
+        /* 2. Counter Section */
+        .title {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 12px 5px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .love-quote {
+            font-size: 0.95rem;
+            margin-top: 10px;
+            color: #ffd6e0;
+        }
+
+        /* 3. Polaroid / Photos Section */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(99, 18, 35, 0.6);
+        }
+
+        /* 4. Fixed Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 450px;
+            background: rgba(45, 7, 15, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 100;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .song-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .song-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #ff6b8b;
+            border-radius: 10px;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 3px;
+        }
+
+        .play-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: #8a1932;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 107, 139, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active {
+            transform: scale(0.92);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Qoloub f l-background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        
+        <!-- 1. Intro (Typewriter) -->
+        <div class="glass-card">
+            <div class="intro-emoji">😍</div>
+            <div id="typewriter"></div>
+        </div>
+
+        <!-- 2. Compteur Live -->
+        <div class="glass-card">
+            <div class="title">بدايتنا 💕</div>
+            <!-- Beddel tarikh li bayen hna -->
+            <div class="subtitle">سوا من 25-05-2024 ✨</div>
+
+            <div class="counter-grid">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>يوم</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <div class="love-quote">كل ثانية بتعدي وانت في قلبي ❤️</div>
+        </div>
+
+        <!-- 3. Section dial tssawer -->
+        <div class="gallery">
+            <div class="photo-card">
+                <!-- Hott smit tsswira l-oula hna -->
+                <img src="photo1.jpg.JPG" alt="Memory 1">
+                <div class="photo-caption">💕كنبغيك</div>
+            </div>
+
+            <div class="photo-card">
+                <!-- Hott smit tsswira tania hna -->
+                <img
+src="photo2.jpg.JPG"alt="Memory 2">
+
+    <div class="photo-card">💕كنبغيك
+        <img src="photo3.jpg.JPG" alt="Memory 3">
+        <div class="photo-caption">كنبغيك💕</ 3
+
+    </div>
+
+    <div class="photo-card">
+        <img src="photo4.jpg.JPG" alt="Memory 4">
+        <div class="photo-caption">كنبغيك 💕</div>
+
+    <div class="photo-card">
+        <img src="photo5.jpg.JPG" alt="Memory 3">
+        <div class="photo-caption">كنبغيك 💕</div>
+    </div>
+
+    </div>
+
+                <div class="photo-caption">أجمل صدفة في حياتي ✨</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 4. Audio Player Fixe lteht -->
+    <div class="music-player">
+        <button class="play-btn" id="playBtn">▶</button>
+        <div class="song-info">
+            <div class="song-title">قمرين دول ولا عينيك😍</div>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hott smit l-oghnia MP3 hna -->
+    <audio id="audio" src="song.mp3.mp3"></audio>
+
+    <script>
+        // --- 1. Typewriter Effect ---
+   const text = `حبيبتي امنية، يا أحسن أمنية وقعت ليا في 2024
+
+مع هاد العام اللي غادي يتسالا وهاد العام الجديد اللي داخل، بغيت غير نقول ليك شكراً من قلبي حيت كنتِ معايا الصراحة وجودك فحياتي هو أحسن هدية، وكل نهار كيدوز كنحس براسي كنبغيك أكثر من اللي قبلو
+العام اللي فات دوزنا فيه بزاف ديال اللحظات اللي ما كيتنساوش؛ ضحكاتنا، هضرتنا اللي ما كتساليش، وحتى دوك التفاصيل الصغار اللي كيعرفوهم غير حنا ومنساوش مضاربة و العصبية لكنكون فيها وخا هكاك هاد مشاكيل لكطراو كيخليونا نصلحو بزاف د الحوايج لخيبين فينا او كنزيدو نبغيو بعضياتنا كتر من لول . وواخا كيجيو شي نهارات ثقال ولا مقلقين، غير كنشوفك ولا كنسمع صوتك كيتبدل كلشي وكيرتاح بالي.
+فهاد العام الجديد كنوعدك نبقى ديما حدّاك، ضهرك وسندك، وديما غادي نتهلا فيك. الله يجعلو عام زوين علينا بجوج، عام ديال الراحة، الفرحة، ونحقّقو فيه كاع داكشي اللي كنتمناوه.هادو لتحت تصاور زوينين وخا أي حاجة فيها نتي زوينا هادو لقدرت ندير. عام سعيد أحبيبتي، وكنبغيك بزاف بزاف ...ونتي عارفة!...`;
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 90);
+            }
+        }
+        window.onload = typeWriter;
+
+        // --- 2. Live Counter ---
+        // Beddel had tarikh (YYYY-MM-DDTHH:MM:SS) // --- 2. Live Counter ---
+// Format: YYYY-MM-DDTHH:MM:SS
+const startDate = new Date("2024-05-25T00:00:00").getTime();
+
+function updateCounter() {
+  const now = new Date().getTime();
+  const diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours.toString().padStart(2, "0");
+  document.getElementById("minutes").innerText = minutes.toString().padStart(2, "0");
+  document.getElementById("seconds").innerText = seconds.toString().padStart(2, "0");
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // --- 3. Floating Hearts ---
+        const heartsContainer = document.getElementById("hearts");
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 12 + 12) + "px";
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        setInterval(createHeart, 500);
+
+        // --- 4. Audio Player ---
+        const audio = document.getElementById("audio");
+        const playBtn = document.getElementById("playBtn");
+        const progressBar = document.getElementById("progressBar");
+        const progressContainer = document.getElementById("progressContainer");
+        const currentTimeEl = document.getElementById("currentTime");
+        const durationEl = document.getElementById("duration");
+
+        playBtn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = "⏸";
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        });
+
+        function formatTime(time) {
+            const min = Math.floor(time / 60);
+            const sec = Math.floor(time % 60);
+            return `${min}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        audio.addEventListener("timeupdate", () => {
+            const { duration, currentTime } = audio;
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                currentTimeEl.innerText = formatTime(currentTime);
+                durationEl.innerText = formatTime(duration);
+            }
+        });
+
+        progressContainer.addEventListener("click", (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بدايتنا ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #4a0b18 0%, #631223 50%, #3a0712 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 120px; /* espace l audio player lteht */
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 100, 130, 0.5);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Glass Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 25px 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 1. Intro Typewriter */
+        .intro-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        #typewriter {
+            font-size: 1.25rem;
+            font-weight: 600;
+            min-height: 60px;
+            display: inline-block;
+            border-left: 2px solid #fff;
+            padding-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #fff; }
+        }
+
+        /* 2. Counter Section */
+        .title {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 12px 5px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .love-quote {
+            font-size: 0.95rem;
+            margin-top: 10px;
+            color: #ffd6e0;
+        }
+
+        /* 3. Polaroid / Photos Section */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(99, 18, 35, 0.6);
+        }
+
+        /* 4. Fixed Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 450px;
+            background: rgba(45, 7, 15, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 100;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .song-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .song-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #ff6b8b;
+            border-radius: 10px;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 3px;
+        }
+
+        .play-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: #8a1932;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 107, 139, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active {
+            transform: scale(0.92);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Qoloub f l-background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        
+        <!-- 1. Intro (Typewriter) -->
+        <div class="glass-card">
+            <div class="intro-emoji">😍</div>
+            <div id="typewriter"></div>
+        </div>
+
+        <!-- 2. Compteur Live -->
+        <div class="glass-card">
+            <div class="title">بدايتنا 💕</div>
+            <!-- Beddel tarikh li bayen hna -->
+            <div class="subtitle">سوا من 25-05-2024 ✨</div>
+
+            <div class="counter-grid">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>يوم</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <div class="love-quote">كل ثانية بتعدي وانت في قلبي ❤️</div>
+        </div>
+
+        <!-- 3. Section dial tssawer -->
+        <div class="gallery">
+            <div class="photo-card">
+                <!-- Hott smit tsswira l-oula hna -->
+                <img src="photo1.jpg.JPG" alt="Memory 1">
+                <div class="photo-caption">💕كنبغيك</div>
+            </div>
+
+            <div class="photo-card">
+                <!-- Hott smit tsswira tania hna -->
+                <img
+src="photo2.jpg.JPG"alt="Memory 2">
+
+    <div class="photo-card">💕كنبغيك
+        <img src="photo3.jpg.JPG" alt="Memory 3">
+        <div class="photo-caption">كنبغيك💕</ 3
+
+    </div>
+
+    <div class="photo-card">
+        <img src="photo4.jpg.JPG" alt="Memory 4">
+        <div class="photo-caption">كنبغيك 💕</div>
+
+    <div class="photo-card">
+        <img src="photo5.jpg.JPG" alt="Memory 3">
+        <div class="photo-caption">كنبغيك 💕</div>
+    </div>
+
+    </div>
+
+                <div class="photo-caption">أجمل صدفة في حياتي ✨</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 4. Audio Player Fixe lteht -->
+    <div class="music-player">
+        <button class="play-btn" id="playBtn">▶</button>
+        <div class="song-info">
+            <div class="song-title">قمرين دول ولا عينيك😍</div>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hott smit l-oghnia MP3 hna -->
+    <audio id="audio" src="song.mp3.mp3"></audio>
+
+    <script>
+        // --- 1. Typewriter Effect ---
+   const text = `حبيبتي امنية، يا أحسن أمنية وقعت ليا في 2024
+
+مع هاد العام اللي غادي يتسالا وهاد العام الجديد اللي داخل، بغيت غير نقول ليك شكراً من قلبي حيت كنتِ معايا الصراحة وجودك فحياتي هو أحسن هدية، وكل نهار كيدوز كنحس براسي كنبغيك أكثر من اللي قبلو
+العام اللي فات دوزنا فيه بزاف ديال اللحظات اللي ما كيتنساوش؛ ضحكاتنا، هضرتنا اللي ما كتساليش، وحتى دوك التفاصيل الصغار اللي كيعرفوهم غير حنا ومنساوش مضاربة و العصبية لكنكون فيها وخا هكاك هاد مشاكيل لكطراو كيخليونا نصلحو بزاف د الحوايج لخيبين فينا او كنزيدو نبغيو بعضياتنا كتر من لول . وواخا كيجيو شي نهارات ثقال ولا مقلقين، غير كنشوفك ولا كنسمع صوتك كيتبدل كلشي وكيرتاح بالي.
+فهاد العام الجديد كنوعدك نبقى ديما حدّاك، ضهرك وسندك، وديما غادي نتهلا فيك. الله يجعلو عام زوين علينا بجوج، عام ديال الراحة، الفرحة، ونحقّقو فيه كاع داكشي اللي كنتمناوه.هادو لتحت تصاور زوينين وخا أي حاجة فيها نتي زوينا هادو لقدرت ندير. عام سعيد أحبيبتي، وكنبغيك بزاف بزاف ...ونتي عارفة!...`;
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 90);
+            }
+        }
+        window.onload = typeWriter;
+
+        // --- 2. Live Counter ---
+        // Beddel had tarikh (YYYY-MM-DDTHH:MM:SS) // --- 2. Live Counter ---
+// Format: YYYY-MM-DDTHH:MM:SS
+const startDate = new Date("2024-05-25T00:00:00").getTime();
+
+function updateCounter() {
+  const now = new Date().getTime();
+  const diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours.toString().padStart(2, "0");
+  document.getElementById("minutes").innerText = minutes.toString().padStart(2, "0");
+  document.getElementById("seconds").innerText = seconds.toString().padStart(2, "0");
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // --- 3. Floating Hearts ---
+        const heartsContainer = document.getElementById("hearts");
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 12 + 12) + "px";
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        setInterval(createHeart, 500);
+
+        // --- 4. Audio Player ---
+        const audio = document.getElementById("audio");
+        const playBtn = document.getElementById("playBtn");
+        const progressBar = document.getElementById("progressBar");
+        const progressContainer = document.getElementById("progressContainer");
+        const currentTimeEl = document.getElementById("currentTime");
+        const durationEl = document.getElementById("duration");
+
+        playBtn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = "⏸";
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        });
+
+        function formatTime(time) {
+            const min = Math.floor(time / 60);
+            const sec = Math.floor(time % 60);
+            return `${min}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        audio.addEventListener("timeupdate", () => {
+            const { duration, currentTime } = audio;
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                currentTimeEl.innerText = formatTime(currentTime);
+                durationEl.innerText = formatTime(duration);
+            }
+        });
+
+        progressContainer.addEventListener("click", (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        });
+    </script>
+</body>
+</html>
